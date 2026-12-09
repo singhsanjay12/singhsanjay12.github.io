@@ -1,5 +1,6 @@
 - title: "When Everyone Can Code, Who Owns Production?"
   event: "QCon San Francisco 2026"
+  role: "Invited speaker"
   date: "2026-11-18"
   location: "San Francisco, CA"
   summary: "As AI makes software easier to create, the hard part shifts to operating it safely. Practical lessons on production ownership, safer deployments, observability, incident response, and turning operational learning into platform guardrails."

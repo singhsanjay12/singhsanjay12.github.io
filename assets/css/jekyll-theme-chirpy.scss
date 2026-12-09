@@ -117,6 +117,15 @@
   }
 }
 
+.speaking-eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--link-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .speaking-intro {
   font-size: 1.05rem;
   line-height: 1.8;
@@ -142,6 +151,16 @@
     gap: 0.4rem 1rem;
     color: var(--text-muted-color);
     font-size: 0.8rem;
+    align-items: center;
+  }
+
+  .talk-role {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--link-color);
+    border-radius: 2rem;
+    color: var(--link-color);
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
   .talk-event {

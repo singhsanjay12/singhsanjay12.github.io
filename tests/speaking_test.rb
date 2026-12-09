@@ -20,6 +20,15 @@ class SpeakingTest < Minitest::Test
     refute_match(/Watch recording|>Slides<|<iframe|href=""/, card)
   end
 
+  def test_invited_talks_are_presented_as_delivered_career_highlights
+    assert_match(/class="speaking-eyebrow">Career highlights/, @html)
+    assert_match(/invited conference sessions I have delivered/, @html)
+    assert_match(/sharing my expertise/, @html)
+    [@html, @home].each do |html|
+      assert_match(/class="talk-role">Invited speaker<\/span>/, html)
+    end
+  end
+
   def test_homepage_features_talk_and_links_to_speaking_page
     section = @home[/<section class="selected-talks".*?<\/section>/m]
     refute_nil section
