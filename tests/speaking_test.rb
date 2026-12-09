@@ -22,9 +22,10 @@ class SpeakingTest < Minitest::Test
 
   def test_talks_are_newest_first_and_haproxy_shows_presentation_date
     cards = @html.scan(/<article class="talk-card">.*?<\/article>/m)
-    assert_equal 3, cards.size
+    assert_equal 4, cards.size
     assert_match(/When Everyone Can Code, Who Owns Production\?/, cards.first)
     assert_match(/Beyond Zero Trust: Continuous Validation for Modern Enterprise Security/, cards[1])
+    assert_match(/Hard-Earned Lessons in Access Control at Scale/, cards[2])
     card = cards.last
     assert_match(/Modernizing LinkedIn&#39;s Traffic Stack/, card)
     assert_match(/HAProxyConf 2022/, card)
@@ -42,11 +43,21 @@ class SpeakingTest < Minitest::Test
   end
 
   def test_invited_talks_are_presented_as_delivered_sessions
-    assert_match(/invited conference sessions I have delivered/, @html)
+    assert_match(/invited sessions and conference presentations I have delivered/, @html)
     assert_match(/sharing my expertise/, @html)
     [@html, @home].each do |html|
       assert_match(/class="talk-role">Invited speaker<\/span>/, html)
     end
+  end
+
+  def test_ieee_paper_presentation_links_to_the_dated_program_entry
+    card = @html.scan(/<article class="talk-card">.*?<\/article>/m)[2]
+    assert_match(/IEEE ICCST 2025/, card)
+    assert_match(/Paper presenter/, card)
+    refute_match(/Invited speaker/, card)
+    assert_match(/<time datetime="2025-10-17">October 17, 2025<\/time>/, card)
+    assert_match(/San Antonio, TX/, card)
+    assert_match(%r{href="https://swri-assets.s3.us-east-1.amazonaws.com/library/email/2025/iccst-conference-proceedings-2025.pdf#page=31">Conference program \(PDF\)}, card)
   end
 
   def test_homepage_features_talk_and_links_to_speaking_page

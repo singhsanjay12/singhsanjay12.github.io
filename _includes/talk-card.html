@@ -17,5 +17,8 @@
     {% if include.talk.slides_url %}
       <a href="{{ include.talk.slides_url | escape }}">Slides</a>
     {% endif %}
+    {% if include.talk.program_url %}
+      <a href="{{ include.talk.program_url | escape }}">Conference program (PDF)</a>
+    {% endif %}
   </div>
 </article>

@@ -16,6 +16,16 @@
   recording_url: "https://portal.onersac.com/link/library/F149449DBDF84126A0F5A6B2BFC45D29"
   recording_label: "Watch on RSAC (free membership)"
 
+- title: "Hard-Earned Lessons in Access Control at Scale: Enforcing Identity and Policy Across Trust Boundaries with Reverse Proxies and mTLS"
+  event: "IEEE ICCST 2025"
+  role: "Paper presenter"
+  date: "2025-10-17"
+  location: "San Antonio, TX"
+  summary: "Practical lessons in enforcing identity and access policies across trust boundaries at scale, using reverse proxies and mutual TLS. Presented in the Applied Technologies session at the IEEE International Carnahan Conference on Security Technology."
+  event_url: "https://site.ieee.org/iccst/2025-san-antonio-texas-usa/"
+  event_link_label: "Conference website"
+  program_url: "https://swri-assets.s3.us-east-1.amazonaws.com/library/email/2025/iccst-conference-proceedings-2025.pdf#page=31"
+
 - title: "Modernizing LinkedIn's Traffic Stack"
   event: "HAProxyConf 2022"
   role: "Invited speaker"
