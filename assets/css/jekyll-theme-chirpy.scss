@@ -93,6 +93,103 @@
   }
 }
 
+/* Speaking */
+
+.selected-talks {
+  margin-bottom: 2rem;
+}
+
+.selected-talks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  > a {
+    font-size: 0.85rem;
+  }
+}
+
+.speaking-intro {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.talk-list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.talk-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--main-border-color);
+  border-left: 3px solid var(--link-color);
+  border-radius: 0.75rem;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+
+  .talk-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    color: var(--text-muted-color);
+    font-size: 0.8rem;
+    align-items: center;
+  }
+
+  .talk-role {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--link-color);
+    border-radius: 2rem;
+    color: var(--link-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .talk-event {
+    color: var(--link-color);
+    font-weight: 600;
+
+    i {
+      margin-right: 0.3rem;
+    }
+  }
+
+  .talk-title {
+    margin: 0.85rem 0 0.75rem;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    line-height: 1.4;
+  }
+
+  .talk-summary {
+    margin: 0 0 1rem;
+    color: var(--text-muted-color);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    i {
+      margin-left: 0.25rem;
+      font-size: 0.7rem;
+    }
+  }
+}
+
 /* ── About Page ──────────────────────────────────────────── */
 
 .about-intro {

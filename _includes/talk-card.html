@@ -1,0 +1,24 @@
+<article class="talk-card">
+  <div class="talk-meta">
+    {% if include.talk.role %}
+      <span class="talk-role">{{ include.talk.role | escape }}</span>
+    {% endif %}
+    <span class="talk-event"><i class="fas fa-microphone" aria-hidden="true"></i> {{ include.talk.event | escape }}</span>
+    <time datetime="{{ include.talk.date | date: '%Y-%m-%d' }}">{{ include.talk.date | date: '%B %-d, %Y' }}</time>
+    <span>{{ include.talk.location | escape }}</span>
+  </div>
+  <h3 class="talk-title">{{ include.talk.title | escape }}</h3>
+  <p class="talk-summary">{{ include.talk.summary | escape }}</p>
+  <div class="talk-links">
+    <a href="{{ include.talk.event_url | escape }}">{{ include.talk.event_link_label | default: 'Conference session' | escape }} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    {% if include.talk.recording_url %}
+      <a href="{{ include.talk.recording_url | escape }}">{{ include.talk.recording_label | default: 'Watch recording' | escape }}</a>
+    {% endif %}
+    {% if include.talk.slides_url %}
+      <a href="{{ include.talk.slides_url | escape }}">Slides</a>
+    {% endif %}
+    {% if include.talk.program_url %}
+      <a href="{{ include.talk.program_url | escape }}">Conference program (PDF)</a>
+    {% endif %}
+  </div>
+</article>

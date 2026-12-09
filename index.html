@@ -16,6 +16,7 @@ layout: home
     <a class="badge" href="/tags/load-balancing/">Load Balancing</a>
     <a class="badge" href="/tags/distributed-systems/">Distributed Systems</a>
   </div>
+
   <div class="hero-links">
     <a href="https://www.linkedin.com/in/singhsanjay12" target="_blank" rel="noopener" class="hero-link">
       <i class="fab fa-linkedin"></i> linkedin.com/in/singhsanjay12
@@ -25,3 +26,16 @@ layout: home
     </a>
   </div>
 </div>
+
+{% if paginator.page == 1 or paginator.page == nil %}
+  {% assign featured_talk = site.data.talks | sort: 'date' | last %}
+  {% if featured_talk %}
+    <section class="selected-talks" aria-labelledby="selected-talks-heading">
+      <div class="selected-talks-header">
+        <h2 id="selected-talks-heading">Speaking highlights</h2>
+        <a href="{{ '/speaking/' | relative_url }}">All talks &amp; media <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      {% include talk-card.html talk=featured_talk %}
+    </section>
+  {% endif %}
+{% endif %}

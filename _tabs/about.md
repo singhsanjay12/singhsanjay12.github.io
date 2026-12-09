@@ -1,6 +1,6 @@
 ---
 icon: fas fa-circle-info
-order: 4
+order: 5
 ---
 
 <div class="about-intro">
