@@ -33,4 +33,14 @@ class CssIntegrityTest < Minitest::Test
       assert_match(/\.#{cls}\b/, @css, "CSS class .#{cls} must be present in compiled CSS")
     end
   end
+
+  def test_theme_stylesheet_url_has_a_build_version
+    %w[index.html speaking/index.html].each do |page|
+      html = File.read("#{SITE}/#{page}")
+      href = html[%r{href="([^"]*/assets/css/jekyll-theme-chirpy\.css[^"]*)"}, 1]
+      refute_nil href, "#{page} must link to the theme stylesheet"
+      assert_match(/\?v=\d{14}\z/, href,
+        "#{page} must version the stylesheet URL so deployments bypass stale browser caches")
+    end
+  end
 end
